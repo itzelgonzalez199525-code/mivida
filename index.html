@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background:#e6b8b8;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Georgia', serif;
+    overflow:auto; /* ✅ Ahora permite scroll */
+}
+
+/* Título */
+h1{
+    position:absolute;
+    top:10%;
+    font-size:2rem;
+    font-weight:500;
+}
+
+/* Texto abajo */
+.subtitle{
+    position:absolute;
+    bottom:15%;
+    font-size:1rem;
+    opacity:.7;
+}
+
+/* Corazón */
+.heart{
+    width:180px;
+    height:180px;
+    background:#e57373;
+    position:relative;
+    transform:rotate(-45deg);
+    cursor:pointer;
+    filter:blur(8px);
+    transition:all .6s ease;
+    animation:latido 2s infinite;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#e57373;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-90px;
+    left:0;
+}
+
+.heart:after{
+    left:90px;
+    top:0;
+}
+
+.heart:hover{
+    filter:blur(3px);
+    transform:rotate(-45deg) scale(1.1);
+}
+
+/* Latido */
+@keyframes latido{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.05);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+/* Carta */
+.card{
+    position:absolute;
+    width:85%;
+    max-width:400px;
+    max-height:70vh; /* ✅ Altura máxima */
+    overflow-y:auto; /* ✅ Scroll interno */
+    padding:25px;
+    background:white;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    opacity:0;
+    transform:scale(.5);
+    transition:all .8s ease;
+}
+
+.card.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#d64c4c;
+}
+
+.card p{
+    color:#444;
+    line-height:1.5;
+}
+
+/* Corazones flotando */
+.floating-heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(-100vh); opacity:0;}
+}
+
+/* Responsive */
+@media(max-width:480px){
+    .heart{
+        width:140px;
+        height:140px;
+    }
+    .heart:before,
+    .heart:after{
+        width:140px;
+        height:140px;
+    }
+    .heart:before{ top:-70px; }
+    .heart:after{ left:70px; }
+}
+</style>
+</head>
+<body>
+
+<div class="heart" onclick="openHeart()"></div>
+<div class="subtitle">Presiona el corazón</div>
+
+<div class="card" id="card">
+    <h2>Para ti</h2>
+    <p>
+    Si me preguntan: ¿cómo en tan poco tiempo alguien se volvió especial?<br>
+    La verdad no lo sé… solo puedo decir que el corazón reconoce a aquellas personas con las que se siente bien, y eso es más que suficiente. <br>
+    -Anónimo <br><br>
+    Hola mi Richi, te escribo para decirte que este tiempo que he estado hablando contigo, algo cambió. No fue de golpe, no fue forzado… simplemente pasó. <br>
+    En estos días que hemos platicado he sentido una conexión muy bonita, algo que se siente tranquilo, real y diferente. Me gusta cómo fluyen las conversaciones
+    contigo, cómo me haces sonreír sin darte cuenta y cómo poco a poco te has ido volviendo parte de mis días.
+    Me gustaría conocerte en persona algún día, porque siento que hay cosas que se sienten aún más cuando estás frente a alguien.
+    También quiero pedirte perdón si a veces no contesto tan rápido. Estos días he estado un poco estresada, pero es solo una mala racha que va a pasar.
+    No es desinterés, nunca lo ha sido. Y si a veces no te mando los audios o fotos que me pides, perdóname… me da un poquito de pena, soy algo tímida en eso,
+    pero no es porque no quiera. <br>
+    Te me haces increíblemente lindo, de una forma que no sé explicar, pero que siento cada vez que hablamos. Y quiero ser honesta contigo: espero que todo lo que
+    me dices sea sincero, porque yo tampoco estoy jugando. No quiero que me ilusionen si no es en serio, pero tampoco quiero apresurar nada. Solo quiero que lo que
+    estamos construyendo sea auténtico y que vaya fluyendo bonito.
+    No sé qué pase más adelante, no puedo prometer el futuro, pero sí puedo decirte que lo que siento ahora es real. Y si algún día esto se da y decidimos
+    intentarlo de verdad… tú serías mi primer novio. Y eso para mí no es cualquier cosa.
+    Te quiero mucho. Más de lo que imaginé en tan poco tiempo. Te quiero en mis días, en mis pensamientos, en los pequeños detalles. 
+    Y sí… también te amo, de esa forma bonita y sincera que está empezando a crecer.
+    <br><br>
+    Te dejo esta canción, sé que no es el tipo de música que sueles escuchar pero cada vez que la escucho pienso en ti porque “desde que llegaste a mi vida, algo en mí cambió y ya no soy la misma persona.” 💗 
+    <br><br>
+    <a href="https://youtu.be/f4hvS7SXYH8?si=J0otdcKpc_McdPWb" target="_blank">
+     Espero y te guste
+    </a>
+    <br><br>
+    Con cariño,<br>
+    Itzel 💗
+    </p>
+</div>
+
+<script>
+function openHeart(){
+
+    for(let i=0;i<30;i++){
+        let h=document.createElement("div");
+        h.classList.add("floating-heart");
+        h.innerHTML="❤";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*20+15)+"px";
+        h.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(h);
+
+        setTimeout(()=>{h.remove();},4000);
+    }
+
+    document.getElementById("card").classList.add("show");
+
+    document.querySelector(".heart").style.display="none";
+    document.querySelector(".subtitle").style.display="none";
+}
+</script>
+
+</body>
+</html>
